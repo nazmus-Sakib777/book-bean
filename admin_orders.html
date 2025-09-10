@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders - Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Manage Orders</h1></header>
+    <nav id="navbar"></nav>
+    <div class="container">
+        <div class="section">
+            <div class="table-container">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <!-- Orders will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing order details -->
+    <div id="order-details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2>Order Details</h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+    <script src="nav.js"></script>
+    <script>
+        let allOrders = [];
+
+        /**
+         * Loads all orders from localStorage and renders them in the table.
+         */
+        function loadOrders() {
+            allOrders = JSON.parse(localStorage.getItem('orders')) || [];
+            const tableBody = document.getElementById('orders-table-body');
+
+            if (allOrders.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6">No orders found.</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = allOrders.map(order => `
+                <tr>
+                    <td>${order.id}</td>
+                    <td>${order.date}</td>
+                    <td>${order.customer.name}</td>
+                    <td>BDT ${order.total.toFixed(2)}</td>
+                    <td>
+                        <select onchange="updateStatus('${order.id}', this.value)">
+                            <option value="Processing" ${order.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                            <option value="Shipped" ${order.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                            <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                            <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                        </select>
+                    </td>
+                    <td><a href="#" onclick="viewDetails('${order.id}')">View Details</a></td>
+                </tr>
+            `).join('');
+        }
+        
+        /**
+         * Finds an order by its ID and displays its details in a modal.
+         */
+        function viewDetails(orderId) {
+            const order = allOrders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const modalBody = document.getElementById('modal-body');
+            let detailsHtml = `
+                <p><strong>Order ID:</strong> ${order.id}</p>
+                <p><strong>Customer:</strong> ${order.customer.name} (${order.customer.email})</p>
+                <p><strong>Shipping Address:</strong> ${order.shipping.address}, ${order.shipping.city}</p>
+                <hr>
+                <h4>Items:</h4>
+            `;
+            order.items.forEach(item => {
+                detailsHtml += `<p>${item.name} - ${item.quantity} x BDT ${item.price.toFixed(2)}</p>`;
+            });
+            detailsHtml += `<hr><p><strong>Total: BDT ${order.total.toFixed(2)}</strong></p>`;
+            
+            modalBody.innerHTML = detailsHtml;
+            document.getElementById('order-details-modal').style.display = 'block';
+        }
+
+        /**
+         * Closes the order details modal.
+         */
+        function closeModal() {
+            document.getElementById('order-details-modal').style.display = 'none';
+        }
+
+        /**
+         * Updates the status of an order and saves it back to localStorage.
+         */
+        function updateStatus(orderId, newStatus) {
+            const order = allOrders.find(o => o.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                localStorage.setItem('orders', JSON.stringify(allOrders));
+                alert(`Order ${orderId} status updated to ${newStatus}.`);
+                // No need to reload, the select box already reflects the change.
+            }
+        }
+        
+        // Initial load of orders
+        document.addEventListener('DOMContentLoaded', loadOrders);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book & Bean - A Cozy Corner for Book Lovers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Book & Bean</h1>
+        <p>Your one-stop shop for captivating books and artisanal coffee.</p>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section">
+                <h2>Featured Books</h2>
+                <div class="product-grid" id="featured-books-grid">
+                    <!-- Featured books will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>From Our Cafe</h2>
+                <div class="product-grid" id="featured-cafe-grid">
+                    <!-- Featured cafe items will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Creates an HTML product card.
+         * Links now point to the product detail page.
+         */
+        function createProductCard(product) {
+            return `
+                <div class="product-card">
+                    <a href="product_detail.html?id=${product.id}">
+                        <img src="images/${product.image}" alt="${product.name}" class="product-image">
+                    </a>
+                    <h3>${product.name}</h3>
+                    <p class="product-price">BDT ${product.price.toFixed(2)}</p>
+                    <button class="btn" onclick="addToCart('${product.id}')">Add to Cart</button>
+                </div>
+            `;
+        }
+
+        /**
+         * Loads featured products onto the homepage.
+         */
+        function loadHomepageProducts() {
+            const allProducts = JSON.parse(localStorage.getItem('products')) || [];
+            const booksGrid = document.getElementById('featured-books-grid');
+            const cafeGrid = document.getElementById('featured-cafe-grid');
+
+            // Display first 4 books and first 4 cafe items as featured
+            const featuredBooks = allProducts.filter(p => p.type === 'book').slice(0, 4);
+            const featuredCafe = allProducts.filter(p => p.type === 'cafe').slice(0, 4);
+
+            booksGrid.innerHTML = featuredBooks.map(createProductCard).join('');
+            cafeGrid.innerHTML = featuredCafe.map(createProductCard).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadHomepageProducts);
+    </script>
+</body>
+</html>

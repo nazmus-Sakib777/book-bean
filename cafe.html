@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Menu - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Our Cafe Menu</h1></header>
+    <nav id="navbar"></nav>
+    <div class="container">
+        <div class="section">
+            <h3>Coffee & More</h3>
+            <div class="product-grid">
+                <div class="product-card" data-product-id="c1" data-name="Artisanal Cappuccino" data-price="350" data-image="https://placehold.co/300x200/6f4e37/FFFFFF?text=Cappuccino">
+                    <img src="https://placehold.co/300x200/6f4e37/FFFFFF?text=Cappuccino" alt="Cappuccino">
+                    <div class="product-card-content">
+                        <h4>Artisanal Cappuccino</h4>
+                        <p>BDT 350</p>
+                        <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-product-id="c2" data-name="Chocolate Croissant" data-price="250" data-image="https://placehold.co/300x200/8B4513/FFFFFF?text=Croissant">
+                    <img src="https://placehold.co/300x200/8B4513/FFFFFF?text=Croissant" alt="Croissant">
+                    <div class="product-card-content">
+                        <h4>Chocolate Croissant</h4>
+                        <p>BDT 250</p>
+                        <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+    <script src="nav.js"></script>
+    <script>
+        function addToCart(button) {
+            const card = button.closest('.product-card');
+            const product = { id: card.dataset.productId, name: card.dataset.name, price: parseFloat(card.dataset.price), image: card.dataset.image, quantity: 1 };
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            const existingProductIndex = cart.findIndex(item => item.id === product.id);
+            if (existingProductIndex > -1) { cart[existingProductIndex].quantity += 1; } else { cart.push(product); }
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            alert(`'${product.name}' has been added to your cart.`);
+            updateCartCount();
+        }
+    </script>
+</body>
+</html>

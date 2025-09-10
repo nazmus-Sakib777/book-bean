@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Thank You For Your Order!</h1>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section" style="text-align: center;">
+                <p>Your order has been placed successfully.</p>
+                <p>Your Order ID is: <strong id="order-id-display"></strong></p>
+                <a href="index.html" class="btn">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Displays the order ID on the confirmation page from session storage.
+         */
+        function displayConfirmationDetails() {
+            const lastOrderId = sessionStorage.getItem('lastOrderId');
+            if (lastOrderId) {
+                document.getElementById('order-id-display').textContent = lastOrderId;
+                sessionStorage.removeItem('lastOrderId'); // Clean up after displaying
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', displayConfirmationDetails);
+    </script>
+</body>
+</html>

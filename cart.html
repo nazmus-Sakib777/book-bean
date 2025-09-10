@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Your Shopping Cart</h1>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section">
+                <div id="cart-container" class="table-container">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Renders the cart page content by reading from session storage.
+         */
+        function renderCart() {
+            const cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-container');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let tableHtml = `
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            cart.forEach(item => {
+                tableHtml += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>BDT ${item.price.toFixed(2)}</td>
+                        <td><input type="number" min="1" value="${item.quantity}" onchange="changeQuantity('${item.id}', this.value)"></td>
+                        <td>BDT ${(item.price * item.quantity).toFixed(2)}</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="removeFromCart('${item.id}')">X</button></td>
+                    </tr>
+                `;
+            });
+            
+            tableHtml += `
+                    </tbody>
+                </table>
+                <div style="text-align: right; margin-top: 1rem;">
+                    <h3>Subtotal: BDT ${subtotal.toFixed(2)}</h3>
+                    <a href="checkout.html" class="btn">Proceed to Checkout</a>
+                </div>
+            `;
+            
+            container.innerHTML = tableHtml;
+        }
+
+        /**
+         * Changes the quantity of an item in the cart and re-renders the cart.
+         */
+        function changeQuantity(id, newValue) {
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            const item = cart.find(i => i.id === id);
+            const quantity = parseInt(newValue, 10);
+            
+            if (item && quantity > 0) {
+                item.quantity = quantity;
+                sessionStorage.setItem('cart', JSON.stringify(cart));
+                renderCart(); // Re-render the cart to update totals
+                loadNavbar(); // Update cart count in nav
+            }
+        }
+        
+        /**
+         * Removes an item from the cart and re-renders everything.
+         */
+        function removeFromCart(id) {
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== id);
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            loadNavbar();
+        }
+
+        // Initial render of the cart on page load
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>

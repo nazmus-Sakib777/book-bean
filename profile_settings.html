@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Edit Your Profile</h1></header>
+    <nav id="navbar"></nav>
+    <div class="form-container">
+        <form id="profile-form">
+            <h2>Account Details</h2>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required disabled>
+            </div>
+            <hr style="margin: 2rem 0;">
+            <h2>Change Password</h2>
+            <div class="form-group">
+                <label for="current-password">Current Password</label>
+                <input type="password" id="current-password">
+            </div>
+            <div class="form-group">
+                <label for="new-password">New Password</label>
+                <input type="password" id="new-password">
+            </div>
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+    </div>
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+    <script src="nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            // Pre-fill the form with the user's data
+            document.getElementById('name').value = loggedInUser.name;
+            document.getElementById('email').value = loggedInUser.email;
+            
+            // Handle form submission
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Profile updated successfully! (This is a front-end demonstration)');
+            });
+        });
+    </script>
+</body>
+</html>

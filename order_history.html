@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Your Order History</h1>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section">
+                <div id="order-history-container" class="table-container"></div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Loads and displays the order history for the logged-in user.
+         */
+        function loadOrderHistory() {
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const allOrders = JSON.parse(localStorage.getItem('orders')) || [];
+            const container = document.getElementById('order-history-container');
+            
+            const userOrders = allOrders.filter(order => order.customer.email === loggedInUser.email);
+            
+            if (userOrders.length === 0) {
+                container.innerHTML = '<p>You have not placed any orders yet.</p>';
+                return;
+            }
+            
+            let tableHtml = `
+                <table class="cart-table">
+                    <thead>
+                        <tr><th>Order ID</th><th>Date</th><th>Total</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            userOrders.forEach(order => {
+                tableHtml += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.date}</td>
+                        <td>BDT ${order.total.toFixed(2)}</td>
+                        <td>${order.status}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHtml += '</tbody></table>';
+            container.innerHTML = tableHtml;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadOrderHistory);
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Get In Touch</h1>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section form-container">
+                <form onsubmit="event.preventDefault(); handleContactSubmit();">
+                    <h3>Send Us a Message</h3>
+                    <div class="form-group">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Your Email</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Simulates sending an email by opening the user's default mail client.
+         */
+        function handleContactSubmit() {
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            const subject = `Message from ${name}`;
+            
+            // This creates a mailto link and opens the user's email client
+            window.location.href = `mailto:contact@bookandbean.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}%0A%0AFrom:%20${email}`;
+        }
+    </script>
+</body>
+</html>

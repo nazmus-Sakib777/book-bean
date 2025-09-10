@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>My Wishlist</h1>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section" id="wishlist-container">
+                <!-- Wishlist content will be dynamically inserted here -->
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Removes an item from the user's wishlist in localStorage.
+         */
+        function removeFromWishlist(productId) {
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            if (!loggedInUser) return;
+
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || {};
+            let userWishlist = wishlist[loggedInUser.email] || [];
+
+            userWishlist = userWishlist.filter(item => item.id !== productId);
+            wishlist[loggedInUser.email] = userWishlist;
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            
+            // Reload the wishlist to show the change
+            loadWishlist();
+        }
+
+        /**
+         * Loads and displays the wishlist for the logged-in user.
+         */
+        function loadWishlist() {
+            const container = document.getElementById('wishlist-container');
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+
+            if (!loggedInUser) {
+                container.innerHTML = `
+                    <p>You must be logged in to view your wishlist.</p>
+                    <a href="login.html" class="btn">Login</a>
+                `;
+                return;
+            }
+
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || {};
+            const userWishlist = wishlist[loggedInUser.email] || [];
+
+            if (userWishlist.length === 0) {
+                container.innerHTML = '<p>Your wishlist is empty.</p>';
+                return;
+            }
+
+            const productGrid = document.createElement('div');
+            productGrid.className = 'product-grid';
+            
+            productGrid.innerHTML = userWishlist.map(product => `
+                <div class="product-card">
+                    <a href="product_detail.html?id=${product.id}">
+                        <img src="images/${product.image}" alt="${product.name}" class="product-image">
+                    </a>
+                    <h3>${product.name}</h3>
+                    <p class="product-price">BDT ${product.price.toFixed(2)}</p>
+                    <button class="btn" onclick="addToCart('${product.id}')">Add to Cart</button>
+                    <button class="btn btn-danger btn-sm" onclick="removeFromWishlist('${product.id}')">Remove</button>
+                </div>
+            `).join('');
+
+            container.innerHTML = ''; // Clear previous content
+            container.appendChild(productGrid);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWishlist);
+    </script>
+</body>
+</html>

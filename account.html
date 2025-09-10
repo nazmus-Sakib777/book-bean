@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Book & Bean</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>My Account</h1>
+    </header>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="container">
+            <div class="section">
+                <h2>Account Details</h2>
+                <div id="account-details"></div>
+                <a href="order_history.html" class="btn" style="margin-top: 1rem;">View Order History</a>
+                <a href="wishlist.html" class="btn btn-secondary" style="margin-top: 1rem;">View Wishlist</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Book & Bean. All Rights Reserved.</p>
+        <p>Developed by TEAM_HUNGRY_D-73</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * Loads the user's details into the account page.
+         */
+        function loadAccountDetails() {
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            if (loggedInUser) {
+                document.getElementById('account-details').innerHTML = `
+                    <p><strong>Name:</strong> ${loggedInUser.name}</p>
+                    <p><strong>Email:</strong> ${loggedInUser.email}</p>
+                `;
+            } else {
+                // Redirect to login if no user is in session
+                window.location.href = 'login.html';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAccountDetails);
+    </script>
+</body>
+</html>
